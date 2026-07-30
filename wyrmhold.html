@@ -1,0 +1,585 @@
+<title>Wyrmhold Press — Fantasy Bound in Leather</title>
+<style>
+  :root {
+    --parchment: #e8dcb8;
+    --parchment-deep: #d8c795;
+    --ink: #2a2014;
+    --ink-soft: #4a3d2a;
+    --wine: #7a1f28;
+    --wine-deep: #5a161d;
+    --gold: #9c7a2e;
+    --gold-bright: #b8933f;
+    --forest: #3c4a34;
+    --rule: rgba(42, 32, 20, 0.35);
+    --shadow: rgba(42, 32, 20, 0.25);
+    --card-bg: #f1e7c9;
+    --hero-bg: #241b12;
+    --hero-text: #e8dcb8;
+  }
+
+  :root[data-theme="dark"] {
+    --parchment: #1b1510;
+    --parchment-deep: #241c14;
+    --ink: #d9cba3;
+    --ink-soft: #b3a37c;
+    --wine: #c25f5f;
+    --wine-deep: #9c4646;
+    --gold: #c9a552;
+    --gold-bright: #dab968;
+    --forest: #7a9270;
+    --rule: rgba(217, 203, 163, 0.25);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --card-bg: #241c14;
+    --hero-bg: #100c08;
+    --hero-text: #e8dcb8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --parchment: #1b1510;
+      --parchment-deep: #241c14;
+      --ink: #d9cba3;
+      --ink-soft: #b3a37c;
+      --wine: #c25f5f;
+      --wine-deep: #9c4646;
+      --gold: #c9a552;
+      --gold-bright: #dab968;
+      --forest: #7a9270;
+      --rule: rgba(217, 203, 163, 0.25);
+      --shadow: rgba(0, 0, 0, 0.5);
+      --card-bg: #241c14;
+      --hero-bg: #100c08;
+      --hero-text: #e8dcb8;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, var(--parchment-deep) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 90%, var(--parchment-deep) 0%, transparent 50%),
+      var(--parchment);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  h1, h2, h3 {
+    font-family: "Trajan Pro", "Copperplate", "Papyrus", "Iowan Old Style", Georgia, serif;
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- header ---------- */
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: "Trajan Pro", "Copperplate", Georgia, serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .brand svg { flex-shrink: 0; }
+
+  nav.top-links {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  nav.top-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 0.2rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  nav.top-links a:hover, nav.top-links a:focus-visible {
+    color: var(--wine);
+    border-color: var(--wine);
+  }
+
+  @media (max-width: 640px) {
+    nav.top-links { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    background:
+      radial-gradient(ellipse at 50% 0%, #2f2417 0%, var(--hero-bg) 65%);
+    color: var(--hero-text);
+    padding: 5.5rem 2rem 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px double var(--gold);
+  }
+
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 40px;
+    background: repeating-linear-gradient(
+      to bottom, transparent 0 22px, var(--gold) 22px 24px
+    );
+    opacity: 0.25;
+  }
+  .hero::before { left: 1rem; }
+  .hero::after { right: 1rem; }
+
+  .seal {
+    width: 84px; height: 84px;
+    margin: 0 auto 1.8rem;
+    opacity: 0.95;
+    animation: seal-drop 0.9s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes seal-drop {
+    from { transform: translateY(-14px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 0.95; }
+  }
+
+  .hero .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin: 0 0 1.2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    margin: 0 0 1.3rem;
+    color: var(--hero-text);
+  }
+
+  .hero p.tagline {
+    max-width: 34em;
+    margin: 0 auto 2.4rem;
+    font-size: 1.15rem;
+    color: #cdbf9a;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--wine);
+    color: #f2e8cf;
+    border: 1px solid var(--gold);
+    box-shadow: 0 4px 0 var(--wine-deep);
+  }
+  .btn-primary:hover { box-shadow: 0 6px 0 var(--wine-deep); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gold-bright);
+    border: 1px solid var(--gold);
+  }
+  .btn-ghost:hover { background: rgba(201, 165, 82, 0.1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seal { animation: none; }
+  }
+
+  /* ---------- divider ---------- */
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+    color: var(--gold);
+  }
+  .divider .line { flex: 1; height: 1px; background: var(--rule); }
+
+  /* ---------- section shells ---------- */
+
+  section { padding: 5rem 0; }
+
+  .section-head {
+    text-align: center;
+    max-width: 40em;
+    margin: 0 auto 3.2rem;
+  }
+  .section-head .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin: 0 0 0.9rem;
+  }
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    margin: 0 0 0.8rem;
+  }
+  .section-head p { color: var(--ink-soft); margin: 0; }
+
+  /* ---------- books grid ---------- */
+
+  .books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2.2rem;
+  }
+
+  .book {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 0;
+    box-shadow: 4px 4px 0 var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .book:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--shadow);
+  }
+
+  .book-cover {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #f2e8cf;
+    font-family: "Trajan Pro", "Copperplate", Georgia, serif;
+    text-align: center;
+    padding: 1.2rem;
+  }
+  .book-cover span {
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+  .book-cover::after {
+    content: "";
+    position: absolute;
+    left: 14px; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(201, 165, 82, 0.5);
+  }
+
+  .cover-1 { background: linear-gradient(160deg, #5a161d, #2f0c10); }
+  .cover-2 { background: linear-gradient(160deg, #3c4a34, #1c241a); }
+  .cover-3 { background: linear-gradient(160deg, #3a3010, #1c1708); }
+  .cover-4 { background: linear-gradient(160deg, #2a2f45, #14172a); }
+
+  .book-body {
+    padding: 1.4rem 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+  .book-body .author {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+  .book-body h3 { font-size: 1.15rem; margin: 0; }
+  .book-body p.blurb {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin: 0;
+    flex: 1;
+  }
+  .book-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.6rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+  .price {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .add-link {
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--wine);
+    text-decoration: none;
+    border-bottom: 1px solid var(--wine);
+  }
+  .add-link:hover { color: var(--wine-deep); }
+
+  /* ---------- scriptorium / about ---------- */
+
+  .scriptorium {
+    background: var(--parchment-deep);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .scriptorium .wrap {
+    max-width: 760px;
+  }
+  .scriptorium p {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+  }
+  .scriptorium p.lede::first-letter {
+    font-family: "Trajan Pro", "Copperplate", Georgia, serif;
+    font-size: 3.6rem;
+    float: left;
+    line-height: 0.8;
+    padding: 0.1em 0.12em 0 0;
+    color: var(--wine);
+  }
+
+  /* ---------- reviews ---------- */
+
+  .reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .review {
+    padding: 1.6rem 1.8rem;
+    border-left: 3px solid var(--gold);
+    background: var(--card-bg);
+  }
+  .review p.quote {
+    margin: 0 0 0.9rem;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .review .who {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    background: var(--hero-bg);
+    color: #cdbf9a;
+    padding: 3.5rem 2rem 2.2rem;
+    text-align: center;
+  }
+  footer .brand { justify-content: center; color: #e8dcb8; margin-bottom: 1.4rem; }
+  footer .foot-links {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  footer .foot-links a { color: #cdbf9a; text-decoration: none; }
+  footer .foot-links a:hover { color: var(--gold-bright); }
+  footer .fine {
+    font-size: 0.78rem;
+    color: #7d735a;
+    border-top: 1px solid rgba(205, 191, 154, 0.15);
+    padding-top: 1.6rem;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 2px;
+  }
+</style>
+
+<header class="top">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13 2 L15.5 9 L23 9 L17 13.5 L19 21 L13 16.5 L7 21 L9 13.5 L3 9 L10.5 9 Z" fill="var(--gold)" opacity="0.85"/>
+    </svg>
+    Wyrmhold Press
+  </div>
+  <nav class="top-links">
+    <a href="#collection">Collection</a>
+    <a href="#scriptorium">Our Craft</a>
+    <a href="#reviews">Readers</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <svg class="seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="var(--wine)" stroke="var(--gold)" stroke-width="2"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="var(--gold)" stroke-width="1" opacity="0.6"/>
+      <path d="M50 26 L56 42 L73 42 L59 52 L64 68 L50 58 L36 68 L41 52 L27 42 L44 42 Z" fill="var(--gold)"/>
+    </svg>
+    <p class="eyebrow">Established in the Ashwold Hills</p>
+    <h1>Bound in Leather.<br>Sealed in Wax.<br>Sworn to Wonder.</h1>
+    <p class="tagline">Wyrmhold Press hand-binds fantasy tales for readers who want their bookshelf to smell faintly of pine, ink, and something older than the printing press.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#collection">Browse the Collection</a>
+      <a class="btn btn-ghost" href="#scriptorium">Our Craft</a>
+    </div>
+  </div>
+</section>
+
+<section id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The Current Printing</p>
+      <h2>Four Tales, Freshly Bound</h2>
+      <p>Each volume stitched by hand in small runs. Once a printing sells out, it returns to the vault until the next moon.</p>
+    </div>
+    <div class="books">
+
+      <article class="book">
+        <div class="book-cover cover-1"><span>THE CINDER<br>QUEEN'S OATH</span></div>
+        <div class="book-body">
+          <p class="author">Maren Iskavik</p>
+          <h3>The Cinder Queen's Oath</h3>
+          <p class="blurb">A deposed queen trades her crown for a mercenary's blade, and finds the debt costs more than gold.</p>
+          <div class="book-foot">
+            <span class="price">$24.00</span>
+            <a class="add-link" href="#">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover cover-2"><span>WOLVES OF<br>THE GREENMARCH</span></div>
+        <div class="book-body">
+          <p class="author">Corwin Dael</p>
+          <h3>Wolves of the Greenmarch</h3>
+          <p class="blurb">Three siblings inherit a forest that remembers every promise ever broken beneath its trees.</p>
+          <div class="book-foot">
+            <span class="price">$22.00</span>
+            <a class="add-link" href="#">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover cover-3"><span>THE LAST<br>ALCHEMIST'S SON</span></div>
+        <div class="book-body">
+          <p class="author">Ysolde Farrow</p>
+          <h3>The Last Alchemist's Son</h3>
+          <p class="blurb">He can turn lead to gold, but not grief to peace. A quiet, devastating tale of inheritance.</p>
+          <div class="book-foot">
+            <span class="price">$21.50</span>
+            <a class="add-link" href="#">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover cover-4"><span>SALT AND<br>THE SUNKEN THRONE</span></div>
+        <div class="book-body">
+          <p class="author">Petra Volnisk</p>
+          <h3>Salt and the Sunken Throne</h3>
+          <p class="blurb">A drowned kingdom stirs, and the diver who wakes it owes it a debt older than her name.</p>
+          <div class="book-foot">
+            <span class="price">$25.00</span>
+            <a class="add-link" href="#">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="scriptorium" class="scriptorium">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Our Craft</p>
+      <h2>Every Book, Bound by Hand</h2>
+    </div>
+    <p class="lede">No two Wyrmhold volumes are stamped from quite the same die. Our binders in the Ashwold workshop stitch each spine with waxed linen thread, letter-press the covers one page at a time, and press a wax seal into every copy before it leaves the shop.</p>
+    <p>We print in small runs because a story deserves a body as considered as its words. If you've held one of our books, you already know: this is not a paperback that survives a single reading. It's a volume built to be handed down.</p>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Word from the Reading Room</p>
+      <h2>What Readers Say</h2>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <p class="quote">"The Cinder Queen's Oath arrived smelling of cedar and ink. I read it in one sitting and then again the next week."</p>
+        <p class="who">— A. Thornbury, Subscriber since the First Printing</p>
+      </div>
+      <div class="review">
+        <p class="quote">"I bought Wolves of the Greenmarch for the cover and stayed for a story that kept me up past midnight three nights running."</p>
+        <p class="who">— D. Kessler, Reader</p>
+      </div>
+      <div class="review">
+        <p class="quote">"The wax seal on my copy of Salt and the Sunken Throne is still unbroken. I can't bring myself to crack it — yet."</p>
+        <p class="who">— M. Osei, Collector</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13 2 L15.5 9 L23 9 L17 13.5 L19 21 L13 16.5 L7 21 L9 13.5 L3 9 L10.5 9 Z" fill="var(--gold)" opacity="0.85"/>
+    </svg>
+    Wyrmhold Press
+  </div>
+  <div class="foot-links">
+    <a href="#collection">Collection</a>
+    <a href="#scriptorium">Our Craft</a>
+    <a href="#reviews">Readers</a>
+    <a href="#">Contact the Binder</a>
+  </div>
+  <p class="fine">Wyrmhold Press &middot; Bound in the Ashwold Hills &middot; A fictional press for a fictional shelf.</p>
+</footer>
