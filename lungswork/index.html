@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LungsWork — лендинги, которые конвертируют</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Hidden SVG liquid-glass distortion filters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lw-glass" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="11" result="n">
+      <animate attributeName="baseFrequency" dur="14s" values="0.009 0.013;0.014 0.008;0.009 0.013" repeatCount="indefinite"></animate>
+    </feTurbulence>
+    <feGaussianBlur in="n" stdDeviation="1.4" result="s"></feGaussianBlur>
+    <feDisplacementMap in="SourceGraphic" in2="s" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+  </filter>
+  <filter id="lw-glass-hot" x="-16%" y="-16%" width="132%" height="132%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="5" result="n2">
+      <animate attributeName="baseFrequency" dur="7s" values="0.011 0.016;0.018 0.010;0.011 0.016" repeatCount="indefinite"></animate>
+    </feTurbulence>
+    <feGaussianBlur in="n2" stdDeviation="1.2" result="s2"></feGaussianBlur>
+    <feDisplacementMap in="SourceGraphic" in2="s2" scale="16" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+  </filter>
+</svg>
+
+<!-- Fixed background blobs -->
+<div class="bg-layer">
+  <div class="bg-glow-top"></div>
+  <div class="bg-blob bg-blob--a"></div>
+  <div class="bg-blob bg-blob--b"></div>
+  <div class="bg-blob bg-blob--c"></div>
+</div>
+
+<div class="page">
+
+  <!-- ================= NAV ================= -->
+  <div class="nav-wrap">
+    <nav class="nav">
+      <div class="nav-brand">
+        <div class="logo-mark glass-hover">
+          <span class="bar bar--l"></span>
+          <span class="bar bar--r"></span>
+        </div>
+        LungsWork
+      </div>
+      <div class="nav-links">
+        <a href="#why">Почему мы</a>
+        <a href="#process">Как это работает</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#why" class="btn btn--neutral btn--nav" data-liquid>
+          <span class="shine"></span><span class="btn-label">Проекты</span>
+        </a>
+        <a href="#cta" class="btn btn--accent btn--nav-cta" data-liquid>
+          <span class="shine"></span><span class="btn-label">Начать</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-badge">Берём <span class="highlight">четыре</span> проекта на этой неделе</div>
+    <h1 class="hero-title">Запускайтесь быстрее.<br />Конвертируйте лучше.</h1>
+    <p class="hero-sub">Проектируем лендинги, которые помогают основателям выходить на рынок быстрее и расти умнее.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn btn--hero btn--accent" data-liquid>
+        <span class="shine"></span><span class="btn-label">Оставить заявку</span>
+      </a>
+      <a href="#why" class="btn btn--hero btn--neutral" data-liquid>
+        <span class="shine"></span><span class="btn-label">Смотреть возможности</span>
+      </a>
+    </div>
+    <div class="trust-line">Нам доверяют <span class="count">100+</span> стартапов</div>
+    <div class="trust-logos">
+      <div>ENHANCE</div><div>.PromptPilot</div><div>Screen</div><div>EverMist</div><div>Taskly</div>
+    </div>
+  </section>
+
+  <!-- ================= HERO VISUAL ================= -->
+  <div class="hero-visual">
+    <div class="hero-visual-glow"></div>
+    <div class="hero-visual-grid">
+      <div class="visual-panel" data-liquid>
+        <span class="shine"></span>
+        <div class="placeholder-stripes">
+          <div class="placeholder-label">[ секция цен ]</div>
+        </div>
+      </div>
+
+      <div class="visual-center" data-liquid>
+        <span class="shine"></span>
+        <div class="visual-center-bar">
+          <div class="visual-dot"></div>
+          <div class="visual-dot"></div>
+          <div class="visual-dot"></div>
+          <div class="visual-url-pill">lungswork.studio</div>
+        </div>
+        <div class="visual-center-stripes">
+          <div class="placeholder-label">[ превью лендинга клиента ]</div>
+        </div>
+      </div>
+
+      <div class="visual-panel visual-panel--reverse" data-liquid>
+        <span class="shine"></span>
+        <div class="placeholder-stripes">
+          <div class="placeholder-label">[ блок отзывов ]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-pill metric-pill--accent" data-liquid>
+        <span class="shine"></span><span class="btn-label">+38% к конверсии</span>
+      </div>
+      <div class="metric-pill metric-pill--neutral" data-liquid>
+        <span class="shine"></span><span class="btn-label">запуск за 5 дней</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="section-badge">Почему мы</div>
+    <h2 class="section-title">Почему клиенты остаются с нами</h2>
+    <p class="section-lead" style="max-width:460px">Сочетаем ясность, доверие и дизайн с высокой конверсией — чтобы результат был измеримым.</p>
+
+    <div class="why-grid">
+      <div class="why-card why-card--neutral">
+        <h3>Процесс<br />и инструменты</h3>
+        <p>Отлаженный пайплайн и правильный стек — быстро и без хаоса.</p>
+        <div class="why-icon-orb glass-hover">
+          <span class="bar bar--l"></span>
+          <span class="bar bar--r"></span>
+        </div>
+      </div>
+
+      <div class="why-card why-card--warm">
+        <h3>Высокая конверсия</h3>
+        <p style="max-width:250px">Чистые макеты, которые продают. Figma → Framer, без потерь.</p>
+        <div class="why-tiles">
+          <div class="why-tile"></div>
+          <div class="why-tile-link"></div>
+          <div class="why-tile why-tile--right"></div>
+        </div>
+      </div>
+
+      <div class="why-card why-card--warm-soft">
+        <h3>Максимальная отдача</h3>
+        <p style="max-width:250px">Никакой воды: каждое решение работает на прибыль.</p>
+        <div class="why-metric">
+          <div class="label">Возврат инвестиций</div>
+          <div class="value">120%<span class="sub">средний рост</span></div>
+        </div>
+      </div>
+
+      <div class="why-card why-card--neutral-soft">
+        <h3>Прозрачные шаги<br />и доверие</h3>
+        <p>Вы всегда знаете, что дальше. Честная коммуникация без сюрпризов.</p>
+        <div class="why-bars">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section" id="process">
+    <div class="section-badge">Процесс</div>
+    <h2 class="section-title">Быстро, понятно, до результата</h2>
+    <p class="section-lead" style="max-width:440px">Без бесконечных правок и мутных передач. Просто процесс, который работает.</p>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-thumb">
+          <div class="placeholder-label">[ скрин переписки ]</div>
+        </div>
+        <div class="process-body">
+          <h3>Расскажите о задаче</h3>
+          <p>Короткий созвон или бриф. Вы говорите «что», мы придумываем «как».</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-thumb">
+          <div class="placeholder-label">[ процесс дизайна ]</div>
+        </div>
+        <div class="process-body">
+          <h3>Мы проектируем</h3>
+          <p>Структура, тексты и визуал — всё в вашей айдентике и под цели бизнеса.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-thumb">
+          <div class="placeholder-label">[ запуск проекта ]</div>
+        </div>
+        <div class="process-body">
+          <h3>Готово к запуску</h3>
+          <p>Проверяйте гипотезы, растите или идите к инвесторам — за дни, а не месяцы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="section" id="pricing">
+    <div class="section-badge">Тарифы</div>
+    <h2 class="section-title">Понятные цены под вашу задачу</h2>
+    <p class="section-lead" style="max-width:470px">Запускаете первую идею или масштабируете продукт — план найдётся под любой темп.</p>
+
+    <div class="pricing-grid">
+      <!-- Старт -->
+      <div class="plan-card plan-card--basic">
+        <div class="plan-top">
+          <div class="plan-icon glass-hover">
+            <span class="bar bar--l"></span><span class="bar bar--r"></span>
+          </div>
+        </div>
+        <h3>Старт</h3>
+        <p class="plan-for">Для проверки первой гипотезы</p>
+        <div class="plan-price">80 000 ₽</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="dot"></span>Один лендинг</div>
+          <div class="plan-feature"><span class="dot"></span>Индивидуальные секции</div>
+          <div class="plan-feature"><span class="dot"></span>Десктоп и мобильная версия</div>
+          <div class="plan-feature"><span class="dot"></span>Сдача за 7 дней</div>
+        </div>
+        <div class="btn btn--plan btn--plan-neutral" data-liquid>
+          <span class="shine"></span><span class="btn-label">Выбрать план</span>
+        </div>
+      </div>
+
+      <!-- Про (popular) -->
+      <div class="plan-card plan-card--popular">
+        <div class="plan-top">
+          <div class="plan-icon glass-hover">
+            <span class="bar bar--l"></span><span class="bar bar--r"></span>
+          </div>
+          <div class="plan-badge-popular">Популярный</div>
+        </div>
+        <h3>Про</h3>
+        <p class="plan-for">Для растущих команд</p>
+        <div class="plan-price">190 000 ₽</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="dot"></span>Полный дизайн лендинга</div>
+          <div class="plan-feature"><span class="dot"></span>Стратегия и структура текста</div>
+          <div class="plan-feature"><span class="dot"></span>Сдача за 5–7 дней</div>
+          <div class="plan-feature"><span class="dot"></span>Сборка на Framer включена</div>
+          <div class="plan-feature"><span class="dot"></span>2 круга правок</div>
+        </div>
+        <div class="btn btn--plan btn--plan-popular" data-liquid>
+          <span class="shine"></span><span class="btn-label">Выбрать план</span>
+        </div>
+      </div>
+
+      <!-- LungsWork+ -->
+      <div class="plan-card plan-card--basic">
+        <div class="plan-top">
+          <div class="plan-icon glass-hover">
+            <span class="bar bar--l"></span><span class="bar bar--r"></span>
+          </div>
+        </div>
+        <h3>LungsWork+</h3>
+        <p class="plan-for">Для продуктов и агентств</p>
+        <div class="plan-price">290 000 ₽</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="dot"></span>Всё из тарифа «Про»</div>
+          <div class="plan-feature"><span class="dot"></span>Многостраничный сайт</div>
+          <div class="plan-feature"><span class="dot"></span>Приоритет: 3–4 дня</div>
+          <div class="plan-feature"><span class="dot"></span>Безлимитные правки</div>
+        </div>
+        <div class="btn btn--plan btn--plan-neutral" data-liquid>
+          <span class="shine"></span><span class="btn-label">Выбрать план</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section--narrow" id="faq">
+    <div class="section-badge">Вопросы</div>
+    <h2 class="section-title">Вопросы? У нас есть ответы.</h2>
+    <p class="section-lead" style="max-width:430px">Собрали самое частое. Если чего-то не хватает — просто напишите нам.</p>
+
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item is-open" data-liquid data-faq-index="0">
+        <span class="shine"></span>
+        <div class="faq-row">
+          <div class="faq-question">Сколько времени занимает разработка лендинга?</div>
+          <div class="faq-toggle glass-hover">−</div>
+        </div>
+        <p class="faq-answer">Обычно 5–7 рабочих дней в зависимости от тарифа. На плане LungsWork+ — приоритетная сдача за 3–4 дня.</p>
+      </div>
+
+      <div class="faq-item" data-liquid data-faq-index="1">
+        <span class="shine"></span>
+        <div class="faq-row">
+          <div class="faq-question">А если мне не понравится дизайн?</div>
+          <div class="faq-toggle glass-hover">+</div>
+        </div>
+        <p class="faq-answer" hidden>В каждом тарифе два полных круга правок и промежуточная сверка концепции до отрисовки в высокой детализации.</p>
+      </div>
+
+      <div class="faq-item" data-liquid data-faq-index="2">
+        <span class="shine"></span>
+        <div class="faq-row">
+          <div class="faq-question">Можно ли вносить правки после сдачи?</div>
+          <div class="faq-toggle glass-hover">+</div>
+        </div>
+        <p class="faq-answer" hidden>Да, 14 дней доработок после сдачи включены во все тарифы.</p>
+      </div>
+
+      <div class="faq-item" data-liquid data-faq-index="3">
+        <span class="shine"></span>
+        <div class="faq-row">
+          <div class="faq-question">Помогаете ли вы с текстами?</div>
+          <div class="faq-toggle glass-hover">+</div>
+        </div>
+        <p class="faq-answer" hidden>Мы прорабатываем структуру и заголовки и доводим ваши тексты под конверсию. Полный копирайтинг — отдельной опцией.</p>
+      </div>
+
+      <div class="faq-item" data-liquid data-faq-index="4">
+        <span class="shine"></span>
+        <div class="faq-row">
+          <div class="faq-question">Входит ли разработка в стоимость?</div>
+          <div class="faq-toggle glass-hover">+</div>
+        </div>
+        <p class="faq-answer" hidden>Сборка на Framer или Webflow включена в тарифы «Про» и LungsWork+.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta-section" id="cta">
+    <div class="cta-box" data-liquid>
+      <span class="shine"></span>
+      <div class="cta-icon glass-hover">
+        <span class="bar bar--l"></span><span class="bar bar--r"></span>
+      </div>
+      <h2 class="cta-title">Готовы запустить то,<br />что действительно работает?</h2>
+      <p class="cta-text">LungsWork спроектирует лендинг, которого заслуживает ваша идея: чисто, осмысленно и с прицелом на рост.</p>
+      <a href="#cta" class="btn btn--hero btn--accent" data-liquid style="margin-top:30px">
+        <span class="shine"></span><span class="btn-label">Оставить заявку</span>
+      </a>
+      <div class="cta-glow"></div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-section">
+    <div class="footer-box">
+      <div class="footer-top">
+        <div class="footer-left">
+          <div class="footer-brand">
+            <div class="logo-mark logo-mark--footer glass-hover">
+              <span class="bar bar--l"></span><span class="bar bar--r"></span>
+            </div>
+            LungsWork
+          </div>
+          <p class="footer-tagline">Помогаем основателям запускаться быстрее с лендингами, которые конвертируют.</p>
+          <p class="footer-note">Давайте сделаем что-то стоящее</p>
+          <a href="#cta" class="btn btn--footer" data-liquid>
+            <span class="shine"></span><span class="btn-label">Начать</span>
+          </a>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <div class="col-title">Меню</div>
+            <div>Главная</div><div>Работы</div><div>Тарифы</div><div>Вопросы</div><div>Контакты</div>
+          </div>
+          <div class="footer-col">
+            <div class="col-title">Ещё</div>
+            <div>Почему LungsWork</div><div>Процесс</div><div>Отзывы</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 LungsWork. Все права защищены.</div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
