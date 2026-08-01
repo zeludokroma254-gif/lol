@@ -1083,3 +1083,37 @@ a:hover { color: #ffd6b8; }
   .section-title { font-size: 32px; }
   .footer-top { flex-direction: column; }
 }
+
+/* ---------------------------------------------------------------------- */
+/* Phones                                                                  */
+/* ---------------------------------------------------------------------- */
+
+@media (max-width: 560px) {
+  /* Nav: вторичная кнопка уезжала за экран — прячем её, оставляем главный CTA */
+  .nav { gap: 12px; padding: 10px 10px 10px 16px; }
+  .nav-brand { font-size: 17px; }
+  .btn--nav { display: none; }
+  .btn--nav-cta { padding: 9px 18px; font-size: 13px; }
+
+  /* Hero */
+  .hero { padding: 76px 16px 0; }
+  .hero-title { font-size: 32px; }
+  .hero-sub { margin-top: 18px; font-size: 15px; }
+  .hero-actions { flex-direction: column; align-items: stretch; margin-top: 28px; }
+  .btn--hero { width: 100%; padding: 13px 22px; }
+  .trust-line { margin-top: 44px; }
+  .trust-logos { gap: 14px 22px; font-size: 13px; }
+
+  /* Hero visual */
+  .hero-visual { margin-top: 44px; padding: 0 16px; }
+  .metrics-row { flex-wrap: wrap; }
+
+  /* Sections */
+  .section { padding: 72px 16px 0; }
+  .section-title { font-size: 26px; }
+
+  /* CTA */
+  .cta-section { margin-top: 72px; padding: 0 16px; }
+  .cta-box { padding: 56px 20px 92px; border-radius: 28px; }
+  .cta-title { font-size: 26px; }
+}
